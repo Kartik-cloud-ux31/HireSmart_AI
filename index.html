@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireSmart AI Pro - Career Guidance</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="logo.png" alt="HireSmart AI Pro Logo"
+                    style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
+                <span>HireSmart AI Pro</span>
+            </div>
+            <button class="toggle-btn" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" data-target="landing" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="#" data-target="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="#" data-target="resume"><i class="fa-solid fa-file-invoice"></i> Resume Analyzer</a></li>
+            <li><a href="#" data-target="career"><i class="fa-solid fa-graduation-cap"></i> Weakness Learning Center</a>
+            </li>
+            <li><a href="#" data-target="interview"><i class="fa-solid fa-comments"></i> Role Interview Prep</a></li>
+            <li><a href="#" data-target="mock"><i class="fa-solid fa-robot"></i> Mock Interview</a></li>
+            <li><a href="#" data-target="jobs"><i class="fa-solid fa-briefcase"></i> Job Search</a></li>
+            <li><a href="#" data-target="planner"><i class="fa-solid fa-calendar-check"></i> Study Planner</a></li>
+            <li><a href="#" data-target="notes"><i class="fa-solid fa-pen-to-square"></i> Quick Notes</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button id="theme-toggle" class="btn-icon" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            <button id="export-pdf" class="btn-icon" title="Export Report"><i class="fa-solid fa-file-pdf"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+        <!-- SECTION: Landing Page -->
+        <section id="landing" class="module-section active">
+            <div class="hero-container glass-card">
+                <h1>Your Personal AI Career Coach</h1>
+                <p class="tagline">"Master Placements, Ace Interviews, and Secure Your Dream Job."</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="navigateTo('dashboard')">Get Started</button>
+                    <button class="btn btn-secondary" onclick="navigateTo('resume')">Analyze Resume</button>
+                </div>
+                <div class="hero-features">
+                    <div class="feature"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Resume Scanning</div>
+                    <div class="feature"><i class="fa-solid fa-route"></i> Custom Roadmaps</div>
+                    <div class="feature"><i class="fa-solid fa-clipboard-question"></i> Mock Interviews</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Dashboard -->
+        <section id="dashboard" class="module-section">
+            <header class="section-header">
+                <h2>Welcome Back, Achiever!</h2>
+                <p>Here is your overall career readiness summary.</p>
+            </header>
+            <div class="grid-container">
+                <div class="glass-card stat-card">
+                    <h3>Readiness Score</h3>
+                    <div class="circular-progress" id="readiness-score" style="--value: 0;">
+                        <span class="progress-value">0%</span>
+                    </div>
+                </div>
+                <div class="glass-card chart-container">
+                    <h3>Skill Proficiency</h3>
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <div class="glass-card chart-container">
+                    <h3>Study Progress (Weekly)</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+                <div class="glass-card chart-container span-2">
+                    <h3>Readiness Growth Over Time</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Resume Analyzer -->
+        <section id="resume" class="module-section">
+            <header class="section-header">
+                <h2>Resume Analyzer & Skill Gap</h2>
+                <p>Paste your resume to get an ATS score and identify missing skills.</p>
+            </header>
+            <div class="split-layout">
+                <div class="glass-card">
+                    <div class="form-group">
+                        <label for="target-role">Target Role</label>
+                        <select id="target-role"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="resume-text">Paste Resume Text</label>
+                        <textarea id="resume-text" rows="10"
+                            placeholder="E.g. I am a software engineer with experience in..."></textarea>
+                    </div>
+                    <button class="btn btn-primary" id="analyze-btn">Analyze Resume</button>
+                </div>
+                <div class="glass-card results-card">
+                    <h3>Analysis Results</h3>
+                    <div class="score-display">ATS Match: <span id="ats-score">--</span>%</div>
+                    <h4>Matched Skills:</h4>
+                    <div id="matched-skills" class="tags-container"></div>
+                    <h4>Missing Skills (Gap Analysis):</h4>
+                    <div id="missing-skills" class="tags-container error"></div>
+                    <button class="btn btn-secondary mt-1" id="generate-roadmap-btn" style="display:none;"
+                        onclick="navigateTo('career')">Generate Learning Roadmap</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Weakness Learning Center -->
+        <section id="career" class="module-section">
+            <header class="section-header">
+                <h2>Weakness Learning Center</h2>
+                <p>Personalized notes, resources, and roadmaps strictly based on your missing skills.</p>
+            </header>
+            <div id="learning-center-container">
+                <div class="glass-card text-center">
+                    <p class="text-muted">Analyze your resume first to generate your personalized learning center.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Role-Specific Interview Prep -->
+        <section id="interview" class="module-section">
+            <header class="section-header">
+                <h2>Role-Specific Interview Prep</h2>
+                <p>Questions and answers curated specifically for your target role.</p>
+            </header>
+            <div class="glass-card" id="interview-content">
+                <div class="text-center text-muted">Please select a target role and analyze your resume first.</div>
+            </div>
+        </section>
+
+        <!-- SECTION: Mock Interview -->
+        <section id="mock" class="module-section">
+            <header class="section-header">
+                <h2>Mock Interview Generator</h2>
+                <p>Generate a custom set of questions for your selected role.</p>
+            </header>
+            <div class="glass-card center-content">
+                <div class="form-group">
+                    <select id="mock-role"></select>
+                </div>
+                <button class="btn btn-primary" id="generate-mock-btn">Generate Interview</button>
+                <div id="mock-questions" class="mt-2 text-left"></div>
+            </div>
+        </section>
+
+        <!-- ========================= JOB SEARCH & PLACEMENT CENTER ========================= -->
+        <section id="jobs" class="module-section">
+            <header class="section-header">
+                <h2><i class="fa-solid fa-briefcase"></i> Placement & Job Search Center</h2>
+                <p>Discover opportunities, optimize your profile, and track every application.</p>
+            </header>
+
+            <!-- Hero Banner -->
+            <div class="glass-card job-hero mb-2">
+                <div class="job-hero-content">
+                    <h3>Land Your Dream Job in AI/ML & Software</h3>
+                    <p>
+                        Follow a structured placement strategy, apply on the right platforms,
+                        and prepare consistently to maximize your chances of getting selected.
+                    </p>
+                    <div class="hero-badges">
+                        <span class="tag success">10+ Job Platforms</span>
+                        <span class="tag info">50+ Hiring Companies</span>
+                        <span class="tag warning">Daily Checklist</span>
+                        <span class="tag primary">Application Tracker</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid-container mb-2">
+                <div class="glass-card stat-card">
+                    <h3>10+</h3>
+                    <p>Job Platforms</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>50+</h3>
+                    <p>Hiring Companies</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>5/Day</h3>
+                    <p>Recommended Applications</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>90 Days</h3>
+                    <p>Placement Preparation Plan</p>
+                </div>
+            </div>
+
+            <!-- Top Job Platforms -->
+            <div class="glass-card mb-2">
+                <h3><i class="fa-solid fa-globe"></i> Top Job Platforms</h3>
+                <div class="grid-container">
+                    <a href="https://www.linkedin.com/jobs/" target="_blank" class="resource-card">
+                        <h4><i class="fa-brands fa-linkedin"></i> LinkedIn Jobs</h4>
+                        <p>Best for networking, referrals, and premium job opportunities.</p>
+                        <span class="tag primary">Networking</span>
+                    </a>
+
+                    <a href="https://www.naukri.com/" target="_blank" class="resource-card">
+                        <h4><i class="fa-solid fa-briefcase"></i> Naukri.com</h4>
+                        <p>India's leading job portal for freshers and experienced professionals.</p>
+                        <span class="tag success">Freshers</span>
+                    </a>
+
+                    <a href="https://internshala.com/" target="_blank" class="resource-card">
+                        <h4><i class="fa-solid fa-user-graduate"></i> Internshala</h4>
+                        <p>Best platform for internships and student opportunities.</p>
+                        <span class="tag warning">Internships</span>
+                    </a>
+
+                    <a href="https://wellfound.com/" target="_blank" class="resource-card">
+                        <h4><i class="fa-solid fa-rocket"></i> Wellfound</h4>
+                        <p>Ideal for startup jobs, remote roles, and early-stage companies.</p>
+                        <span class="tag info">Startups</span>
+                    </a>
+
+                    <a href="https://www.indeed.com/" target="_blank" class="resource-card">
+                        <h4><i class="fa-solid fa-magnifying-glass"></i> Indeed</h4>
+                        <p>Global job search engine with thousands of listings.</p>
+                        <span class="tag primary">Global Jobs</span>
+                    </a>
+
+                    <a href="https://www.glassdoor.com/" target="_blank" class="resource-card">
+                        <h4><i class="fa-solid fa-chart-line"></i> Glassdoor</h4>
+                        <p>Job listings with salary data and interview experiences.</p>
+                        <span class="tag success">Salary Insights</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Top Hiring Companies -->
+            <div class="glass-card mb-2">
+                <h3><i class="fa-solid fa-building"></i> Top Hiring Companies</h3>
+                <div class="tags-container">
+                    <span class="tag primary">TCS</span>
+                    <span class="tag primary">Infosys</span>
+                    <span class="tag primary">Wipro</span>
+                    <span class="tag primary">Accenture</span>
+                    <span class="tag primary">Cognizant</span>
+                    <span class="tag primary">Capgemini</span>
+                    <span class="tag success">Google</span>
+                    <span class="tag success">Microsoft</span>
+                    <span class="tag success">Amazon</span>
+                    <span class="tag success">IBM</span>
+                    <span class="tag success">Deloitte</span>
+                </div>
+            </div>
+
+            <!-- Placement Roadmap -->
+            <div class="glass-card mb-2">
+                <h3><i class="fa-solid fa-road"></i> Placement Preparation Roadmap</h3>
+                <ol class="checklist">
+                    <li>Build an ATS-friendly resume with strong projects.</li>
+                    <li>Optimize your LinkedIn profile and GitHub portfolio.</li>
+                    <li>Practice DSA on LeetCode and HackerRank.</li>
+                    <li>Master SQL, Aptitude, and Core AI/ML topics.</li>
+                    <li>Prepare role-specific interview questions.</li>
+                    <li>Give mock interviews regularly.</li>
+                    <li>Apply to 5 jobs or internships daily.</li>
+                    <li>Track all applications and follow up professionally.</li>
+                </ol>
+            </div>
+
+            <!-- LinkedIn Optimization -->
+            <div class="glass-card mb-2">
+                <h3><i class="fa-brands fa-linkedin"></i> LinkedIn Optimization Guide</h3>
+                <ul class="checklist">
+                    <li><strong>Headline:</strong> AI/ML Student | Python | Machine Learning | Data Science</li>
+                    <li><strong>About:</strong> Write a concise summary of your skills, projects, and career goals.</li>
+                    <li><strong>Projects:</strong> Add GitHub links and measurable outcomes.</li>
+                    <li><strong>Networking:</strong> Connect with recruiters, alumni, and professionals.</li>
+                    <li><strong>Referrals:</strong> Politely request referrals after meaningful interaction.</li>
+                </ul>
+            </div>
+
+            <!-- Salary Insights -->
+            <div class="glass-card mb-2">
+                <h3><i class="fa-solid fa-indian-rupee-sign"></i> Salary Insights (India)</h3>
+                <div class="grid-container">
+                    <div class="resource-card">
+                        <h4>Data Analyst</h4>
+                        <p>₹4–8 LPA</p>
+                    </div>
+                    <div class="resource-card">
+                        <h4>Machine Learning Engineer</h4>
+                        <p>₹6–15 LPA</p>
+                    </div>
+                    <div class="resource-card">
+                        <h4>Data Scientist</h4>
+                        <p>₹8–18 LPA</p>
+                    </div>
+                    <div class="resource-card">
+                        <h4>AI Engineer</h4>
+                        <p>₹8–20 LPA</p>
+                    </div>
+                    <div class="resource-card">
+                        <h4>Software Engineer</h4>
+                        <p>₹4–12 LPA</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Success Checklist -->
+            <div class="glass-card mb-2">
+                <h3><i class="fa-solid fa-list-check"></i> Daily Success Checklist</h3>
+                <ul class="checklist">
+                    <li>Apply to 5 jobs or internships.</li>
+                    <li>Solve 2 coding problems.</li>
+                    <li>Practice 10 aptitude questions.</li>
+                    <li>Revise one technical topic.</li>
+                    <li>Connect with 3 professionals on LinkedIn.</li>
+                    <li>Update your application tracker.</li>
+                </ul>
+            </div>
+
+            <!-- Application Tracker -->
+            <div class="glass-card mb-2">
+                <h3><i class="fa-solid fa-table-list"></i> Application Tracker</h3>
+                <p>Track every application with company name, role, date, and current status.</p>
+                <div class="form-inline">
+                    <input type="text" placeholder="Company Name">
+                    <input type="text" placeholder="Role">
+                    <input type="date">
+                    <select>
+                        <option>Applied</option>
+                        <option>Online Assessment</option>
+                        <option>Interview</option>
+                        <option>Offer</option>
+                        <option>Rejected</option>
+                    </select>
+                    <button class="btn btn-primary">Add</button>
+                </div>
+            </div>
+
+            <!-- Motivation -->
+            <div class="glass-card text-center">
+                <h3><i class="fa-solid fa-trophy"></i> Success Formula</h3>
+                <p class="tagline">
+                    "Consistency in preparation leads to confidence in interviews and success in placements."
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION: Study Planner -->
+        <section id="planner" class="module-section">
+            <header class="section-header">
+                <h2>Study Planner</h2>
+                <p>Set daily goals and track your progress.</p>
+            </header>
+            <div class="glass-card mb-2">
+                <h3>Generate Study Plan</h3>
+                <div class="form-inline plan-generators">
+                    <button class="btn btn-secondary" onclick="generateStudyPlan('7-day')">7-Day Crash Course</button>
+                    <button class="btn btn-secondary" onclick="generateStudyPlan('30-day')">30-Day Mastery</button>
+                    <button class="btn btn-secondary" onclick="generateStudyPlan('90-day')">90-Day Placement
+                        Plan</button>
+                </div>
+            </div>
+            <div class="glass-card">
+                <div class="form-inline">
+                    <input type="text" id="task-input" placeholder="Enter a new study task...">
+                    <button class="btn btn-primary" id="add-task-btn">Add Task</button>
+                </div>
+                <ul id="task-list" class="checklist mt-2"></ul>
+            </div>
+        </section>
+
+        <!-- SECTION: Notes -->
+        <section id="notes" class="module-section">
+            <header class="section-header">
+                <h2>Personal Notes</h2>
+                <p>Save your preparation strategies and important snippets.</p>
+            </header>
+            <div class="glass-card">
+                <textarea id="notes-area" rows="15"
+                    placeholder="Write your notes here... They will be saved automatically."></textarea>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts -->
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- jsPDF for Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Custom Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
